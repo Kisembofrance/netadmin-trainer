@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetAdmin Pro | 100+ Real-World Troubleshooting Labs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script>if (sessionStorage.getItem('netadmin_auth') !== 'true') window.location.href = 'login.html';</script>
+  <header>
+    <div><strong>NetAdmin Pro</strong> | Enterprise & ISP Core Simulator</div>
+    <div>
+      <span id="scoreBadge" class="badge">Score: 0 | Lab: 1</span>
+      <button onclick="logout()" style="width:auto; padding:5px 12px; margin-left:10px; background:#145a32;">Logout</button>
+    </div>
+  </header>
+  <div class="container">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge" id="ticketTag">TICKET</span>
+        <select id="labSelector" onchange="jumpToLab(this.value)" style="padding:4px; border-radius:4px; border:1px solid #1e824c;"></select>
+      </div>
+      <h3 id="ticketTitle">Loading...</h3>
+      <p id="ticketDesc"></p>
+      <div style="display:flex; gap:8px; margin:10px 0;">
+        <button onclick="toggleHint()" style="background:#2e8b57; font-size:0.85em;">Pro Troubleshooting Trick</button>
+        <button onclick="revealSolution()" style="background:#d97706; font-size:0.85em;">Show Solution & Concept</button>
+      </div>
+      <div id="guideBox" style="display:none; background:#eef9f2; padding:10px; border-left:4px solid #1e824c; font-size:0.9em; margin-bottom:10px;"></div>
+      <hr style="border:0; border-top:1px solid #e0f0e8; margin:12px 0;">
+      <h4>Interview Readiness Challenge</h4>
+      <p id="interviewQ" style="font-style:italic; color:#2e5c44; font-size:0.95em;"></p>
+      <input type="text" id="interviewAns" placeholder="Type key concept or command...">
+      <button onclick="checkInterview()">Submit Interview Answer</button>
+      <p id="interviewFeedback" style="font-size:0.9em; margin-top:6px;"></p>
+    </div>
+    <div class="panel">
+      <div class="terminal" id="terminal"></div>
+      <div class="cli-input-box">
+        <input type="text" id="cliInput" placeholder="Enter Cisco/Huawei/Linux CLI command (type 'help')..." autocomplete="off">
+        <button onclick="runCommand()">Execute</button>
+      </div>
+    </div>
+  </div>
+  <script src="scenarios.js"></script>
+  <script src="scenarios-switching.js"></script>
+  <script src="scenarios-routing.js"></script>
+  <script src="scenarios-security.js"></script>
+  <script src="scenarios-services.js"></script>
+  <script src="scenario-loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
